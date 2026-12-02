@@ -50,7 +50,10 @@ const DPAnalytics = {
       window.gtag('event', 'page_view', {
         page_title: title,
         page_path: path,
-        page_location: window.location.origin + path,
+        // Keep the query string: GA4 reads gclid / utm_* from page_location,
+        // and without it every Google Ads click and tagged link was being
+        // counted as an organic or direct visit (found 2026-12-02).
+        page_location: window.location.origin + path + window.location.search,
       });
     } catch (e) {}
   },
